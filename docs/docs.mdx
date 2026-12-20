@@ -3,35 +3,38 @@ import * as demos from './demos';
 
 ## Installation
 
+Use React 19.2 or later and the same Mantine 10 version for all `@mantine/*` packages.
+Follow the [Mantine 10 setup guide](https://alpha.mantine.dev/getting-started/) to configure `MantineProvider`.
+
 <InstallScript packages="mantine-extension-template" />
 
-## Regular demo
+> **Stylesheet order**
+>
+> Import the extension styles after Mantine's styles in your application entry point.
+>
+> ```tsx
+> import '@mantine/core/styles.css';
+> import 'mantine-extension-template/styles.css';
+> ```
+
+## Usage
 
 <Demo data={demos.usage} />
 
-## Configurator demo
+### Configurator
+
+Change the background color to see how Mantine chooses a contrasting label color.
 
 <Demo data={demos.configurator} />
 
-## Other subtitle
+## CSS modules
 
-Other content
+Pass a class to the `root` selector to customize the component with the
+[Styles API](https://alpha.mantine.dev/styles/styles-api/).
 
-> **Note:** This is a note
-> You can use markdown in this block as well
->
-> - List item 1
-> - List item 2
->   As well as links: [Mantine](https://mantine.dev)
->
-> And inline code `npm install mantine`
->
-> And code blocks:
->
-> ```tsx
-> import { Button } from '@mantine/core';
->
-> function App() {
->   return <Button>Hello</Button>;
-> }
-> ```
+<CodeHighlightFileTree
+  code={demos.styles}
+  treeStickyTop="var(--app-shell-header-height)"
+  withBorder
+  radius="md"
+/>

@@ -1,10 +1,11 @@
 .root {
   padding-top: 60px;
   padding-bottom: 40px;
-  background-color: var(--mantine-color-body);
+  background-color: var(--mantine-color-surface-page);
 }
 
 .title {
+  overflow-wrap: anywhere;
   color: var(--mantine-color-bright);
   font-size: 32px;
   letter-spacing: -0.5px;
@@ -25,8 +26,4 @@
     margin-top: var(--mantine-spacing-xs);
     font-size: var(--mantine-font-size-sm);
   }
-}
-
-.links {
-  margin-top: var(--mantine-spacing-lg);
 }

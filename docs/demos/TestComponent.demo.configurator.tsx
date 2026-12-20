@@ -10,7 +10,7 @@ function Demo() {
 }
 `;
 
-function Wrapper(props: any) {
+function Wrapper(props: TestComponent.Props) {
   return <TestComponent {...props} />;
 }
 
@@ -18,9 +18,9 @@ export const configurator: MantineDemo = {
   type: 'configurator',
   component: Wrapper,
   code,
-  centered: true,
   controls: [
     { type: 'color', prop: 'color', initialValue: 'blue', libraryValue: null },
-    { type: 'string', prop: 'label', initialValue: 'test-component', libraryValue: '__' },
+    { type: 'string', prop: 'label', initialValue: 'Hello', libraryValue: 'Test component' },
+    { type: 'boolean', prop: 'centered', initialValue: true, libraryValue: false },
   ],
 };

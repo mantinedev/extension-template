@@ -1,4 +1,4 @@
-import { Container, Text, Title } from '@mantine/core';
+import { Container, DataList, Text, Title } from '@mantine/core';
 import { GithubIcon, NpmIcon } from '@mantinex/dev-icons';
 import { IconEdit, IconLicense, IconUserCode } from '@tabler/icons-react';
 import React from 'react';
@@ -17,7 +17,7 @@ export function PageHeader({ data }: PageHeaderProps) {
         <Title className={classes.title}>{data.packageName}</Title>
         <Text className={classes.description}>{data.packageDescription}</Text>
 
-        <div className={classes.links}>
+        <DataList labelWidth={86} gap="xs" mt="lg">
           <PageHeaderLink label="Source" icon={<GithubIcon size={16} />} link={data.repositoryUrl}>
             View source code
           </PageHeaderLink>
@@ -52,7 +52,7 @@ export function PageHeader({ data }: PageHeaderProps) {
           >
             MIT
           </PageHeaderLink>
-        </div>
+        </DataList>
       </Container>
     </header>
   );

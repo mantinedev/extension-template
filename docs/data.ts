@@ -26,12 +26,10 @@ export interface PackageData {
 
 export const PACKAGE_DATA: PackageData = {
   packageName: 'mantine-extension-template',
-  packageDescription:
-    'A template for mantine extensions, includes full setup for package development and documentation',
-  mdxFileUrl:
-    'https://github.com/rtivital/mantine-extension-template/blob/master/docs/pages/index.mdx',
-  repositoryUrl: 'https://github.com/rtivital/mantine-extension-template',
-  licenseUrl: 'https://github.com/rtivital/mantine-extension-template/blob/master/LICENSE',
+  packageDescription: 'A template for building, testing and documenting Mantine extensions.',
+  mdxFileUrl: 'https://github.com/mantinedev/extension-template/edit/master/docs/docs.mdx',
+  repositoryUrl: 'https://github.com/mantinedev/extension-template',
+  licenseUrl: 'https://github.com/mantinedev/extension-template/blob/master/LICENSE',
   author: {
     name: 'Vitaly Rtishchev',
     githubUsername: 'rtivital',

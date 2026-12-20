@@ -2,12 +2,12 @@ import { TextInput, Title } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import React, { useState } from 'react';
 import { getComponentName } from './getComponentName';
-import { PropsTable } from './PropsTable';
+import { type Docgen, PropsTable } from './PropsTable';
 import classes from './PropsTablesList.module.css';
 
 export interface PropsTablesListProps {
   components: string[];
-  data: any;
+  data: Docgen;
   componentPrefix?: string;
 }
 
@@ -31,9 +31,9 @@ export function PropsTablesList({ components, componentPrefix, data }: PropsTabl
         onChange={(event) => setQuery(event.currentTarget.value)}
         leftSection={<IconSearch className={classes.searchIcon} />}
         placeholder="Search props"
+        aria-label="Search props"
         radius="md"
         size="lg"
-        autoFocus
       />
       {tables}
     </div>

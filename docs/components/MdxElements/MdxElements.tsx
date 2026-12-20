@@ -1,5 +1,5 @@
-import { CodeHighlight } from '@mantine/code-highlight';
-import { Anchor, Code, Image, Title } from '@mantine/core';
+import { CodeHighlight, CodeHighlightFileTree } from '@mantine/code-highlight';
+import { Anchor, Code, FOCUS_CLASS_NAMES, Image, Title } from '@mantine/core';
 import { Demo } from '@mantinex/demo';
 import cx from 'clsx';
 import type { MDXComponents } from 'mdx/types';
@@ -14,14 +14,15 @@ export function MdxTitle({
   ...others
 }: React.ComponentPropsWithoutRef<typeof Title>) {
   return (
-    <>
-      <div id={id} data-heading={children} data-order={order} className={classes.titleOffset} />
-      <Title order={order} className={classes.title} {...others}>
-        <a className={cx(classes.titleLink, 'mantine-focus-auto')} href={`#${id}`}>
+    <Title id={id} data-heading order={order} className={classes.title} {...others}>
+      {id ? (
+        <a className={cx(classes.titleLink, FOCUS_CLASS_NAMES.auto)} href={`#${id}`}>
           {children}
         </a>
-      </Title>
-    </>
+      ) : (
+        children
+      )}
+    </Title>
   );
 }
 
@@ -29,22 +30,19 @@ export const h = (order: 1 | 2 | 3 | 4 | 5 | 6) => (props: any) => (
   <MdxTitle order={order} {...props} />
 );
 
-function getLanguage(children: any) {
-  // @ts-ignore
-  const matches = (children.props.className || '').match(/language-(?<lang>.*)/);
-  return matches && matches.groups && matches.groups.lang ? matches.groups.lang : 'tsx';
-}
-
-function getCode(children: any) {
-  return children.props.children;
-}
-
 export function MdxPre({ children }: React.ComponentPropsWithoutRef<'pre'>) {
+  if (!React.isValidElement<{ className?: string; children: string }>(children)) {
+    return <pre>{children}</pre>;
+  }
+
+  const language = children.props.className?.match(/language-(\S+)/)?.[1] || 'tsx';
   return (
     <CodeHighlight
       className={classes.code}
-      code={getCode(children)}
-      language={getLanguage(children)}
+      radius="md"
+      withBorder
+      code={children.props.children}
+      language={language}
     />
   );
 }
@@ -81,6 +79,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h5: h(5),
     h6: h(6),
     pre: MdxPre,
+    CodeHighlightFileTree,
     Demo,
     ...components,
   };

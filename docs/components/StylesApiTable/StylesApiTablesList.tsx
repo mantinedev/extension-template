@@ -1,12 +1,12 @@
 import { Code } from '@mantine/core';
 import React from 'react';
 import { MdxLink, MdxParagraph, MdxTitle } from '../MdxElements/MdxElements';
-import { StylesApiTable } from './StylesApiTable';
+import { type StylesApiData, StylesApiTable } from './StylesApiTable';
 import classes from './StylesApiTable.module.css';
 
 interface StylesApiTablesListProps {
   components: string[];
-  data: any;
+  data: Record<string, StylesApiData>;
   componentPrefix?: string;
 }
 

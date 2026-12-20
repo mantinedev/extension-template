@@ -4,9 +4,7 @@ import { TableError } from '../TableError';
 import { TableInlineCode } from '../TableInlineCode';
 
 export interface DocgenProp {
-  defaultValue: {
-    value: string;
-  };
+  defaultValue: string | null;
   description: string;
   name: string;
   required: boolean;
@@ -15,16 +13,12 @@ export interface DocgenProp {
   };
 }
 
-export interface Docgen {
-  description: string;
-  displayName: string;
-  props: Record<string, DocgenProp>;
-}
+export type Docgen = Record<string, { props: Record<string, DocgenProp> }>;
 
 interface PropsTableProps {
   component: string;
   query: string;
-  data: any;
+  data: Docgen;
 }
 
 export function PropsTable({ component, query, data }: PropsTableProps) {
@@ -32,37 +26,37 @@ export function PropsTable({ component, query, data }: PropsTableProps) {
     return <TableError errorOf="props" />;
   }
 
-  const rows = Object.keys(data[component].props)
-    .filter((propKey) =>
-      data[component].props[propKey].name.toLowerCase().includes(query.toLowerCase().trim())
-    )
-    .map((propKey) => {
-      const prop = data[component].props[propKey];
+  const search = query.trim().toLowerCase();
+  const rows = Object.values(data[component].props)
+    .filter((prop) => prop.name.toLowerCase().includes(search))
+    .map((prop) => (
+      <Table.Tr key={prop.name}>
+        <Table.Td style={{ whiteSpace: 'nowrap' }}>
+          <Highlight highlight={search} component="span" fz="sm">
+            {prop.name}
+          </Highlight>
 
-      return (
-        <Table.Tr key={propKey}>
-          <Table.Td style={{ whiteSpace: 'nowrap' }}>
-            <Highlight highlight={query} component="span" fz="sm">
-              {prop.name}
-            </Highlight>
+          {prop.required && (
+            <Text component="sup" c="red" fz="xs">
+              {' '}
+              *
+            </Text>
+          )}
+        </Table.Td>
 
-            {prop.required && (
-              <Text component="sup" c="red" fz="xs">
-                {' '}
-                *
-              </Text>
-            )}
-          </Table.Td>
-
-          <Table.Td>
-            <TableInlineCode>{prop.type.name}</TableInlineCode>
-          </Table.Td>
-          <Table.Td>
-            <Text fz="sm" dangerouslySetInnerHTML={{ __html: prop.description }} />
-          </Table.Td>
-        </Table.Tr>
-      );
-    });
+        <Table.Td>
+          <TableInlineCode>{prop.type.name}</TableInlineCode>
+        </Table.Td>
+        <Table.Td>
+          <Text fz="sm" dangerouslySetInnerHTML={{ __html: prop.description }} />
+          {prop.defaultValue !== null && (
+            <Text fz="sm">
+              Default value: <code>{prop.defaultValue}</code>
+            </Text>
+          )}
+        </Table.Td>
+      </Table.Tr>
+    ));
 
   if (rows.length === 0) {
     return (

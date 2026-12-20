@@ -1,4 +1,4 @@
-export { StylesApiTable } from './StylesApiTable';
+export { type StylesApiData, StylesApiTable } from './StylesApiTable';
 export { StylesApiTablesList } from './StylesApiTablesList';
 export { ModifiersTable } from './ModifiersTable';
 export { SelectorsTable } from './SelectorsTable';
