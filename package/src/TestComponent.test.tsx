@@ -9,6 +9,7 @@ describe('@mantine/core/TestComponent', () => {
     component: TestComponent,
     props: defaultProps,
     polymorphic: true,
+    mod: true,
     styleProps: true,
     extend: true,
     variant: true,
@@ -19,8 +20,17 @@ describe('@mantine/core/TestComponent', () => {
     stylesApiSelectors: ['root'],
   });
 
-  it('renders without crashing', () => {
-    render(<TestComponent label="test-label" />);
-    expect(screen.getByText('test-label')).toBeInTheDocument();
+  it('applies Styles API attributes and custom modifiers alongside the centered modifier', () => {
+    const props: TestComponent.Props = {
+      label: 'test-label',
+      centered: true,
+      mod: 'featured',
+      attributes: { root: { 'aria-label': 'Example' } },
+    };
+    render(<TestComponent component="a" href="/" {...props} />);
+    const root = screen.getByRole('link', { name: 'Example' });
+    expect(root).toHaveTextContent('test-label');
+    expect(root).toHaveAttribute('data-centered');
+    expect(root).toHaveAttribute('data-featured');
   });
 });

@@ -1,6 +1,7 @@
 import { Title } from '@mantine/core';
 import React from 'react';
 import { getComponentName } from '../PropsTable';
+import type { Modifier } from '../styles-api.types';
 import { TableError } from '../TableError';
 import { ModifiersTable } from './ModifiersTable';
 import { SelectorsTable } from './SelectorsTable';
@@ -9,14 +10,14 @@ import classes from './StylesApiTable.module.css';
 
 export interface StylesApiData {
   selectors: Record<string, string>;
-  vars: Record<string, Record<string, string>>;
-  modifiers: any[];
+  vars: Record<string, Record<string, string | undefined>>;
+  modifiers?: Modifier<string>[];
 }
 
 export interface StylesApiTableProps {
   component: string;
   componentPrefix: string | undefined;
-  data: any;
+  data: StylesApiData;
 }
 
 export function StylesApiTable({ component, componentPrefix, data }: StylesApiTableProps) {

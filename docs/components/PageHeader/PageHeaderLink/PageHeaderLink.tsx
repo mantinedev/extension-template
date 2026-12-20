@@ -1,5 +1,5 @@
+import { Anchor, DataList, Group } from '@mantine/core';
 import React from 'react';
-import classes from './PageHeaderLink.module.css';
 
 interface PageHeaderLinkProps {
   link?: string;
@@ -9,22 +9,25 @@ interface PageHeaderLinkProps {
 }
 
 export function PageHeaderLink({ label, icon, children, link }: PageHeaderLinkProps) {
-  const content = link ? (
-    <a href={link} target="_blank" className={classes.body} rel="noreferrer">
-      <div className={classes.icon}>{icon}</div>
-      <div className={classes.content}>{children}</div>
-    </a>
-  ) : (
-    <div className={classes.body}>
-      <div className={classes.icon}>{icon}</div>
-      <div className={classes.content}>{children}</div>
-    </div>
+  const content = (
+    <Group component="span" gap="xs" wrap="nowrap" display="inline-flex">
+      {icon}
+      <span>{children}</span>
+    </Group>
   );
 
   return (
-    <div className={classes.root}>
-      <div className={classes.label}>{label}</div>
-      {content}
-    </div>
+    <DataList.Item>
+      <DataList.ItemLabel visibleFrom="sm">{label}</DataList.ItemLabel>
+      <DataList.ItemValue>
+        {link ? (
+          <Anchor href={link} target="_blank" rel="noreferrer" inherit c="inherit">
+            {content}
+          </Anchor>
+        ) : (
+          content
+        )}
+      </DataList.ItemValue>
+    </DataList.Item>
   );
 }

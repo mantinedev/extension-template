@@ -1,8 +1,8 @@
 import '@mantine/core/styles.css';
 import { MantineProvider } from '@mantine/core';
+import { useGlobals } from '@storybook/preview-api';
 import type { Preview } from '@storybook/react';
 import React, { useEffect } from 'react';
-import { useGlobals } from 'storybook/preview-api';
 
 const preview: Preview = {
   parameters: {

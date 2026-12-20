@@ -12,7 +12,7 @@
   margin-bottom: 20px;
   margin-top: 10px;
   font-size: 15px;
-  padding-left: var(--mantine-spacing-xl);
+  padding-inline-start: var(--mantine-spacing-xl);
 }
 
 .li {
@@ -21,6 +21,7 @@
 }
 
 .title {
+  scroll-margin-top: calc(var(--app-shell-header-height) + var(--mantine-spacing-md));
   margin-top: calc(var(--mantine-spacing-xl) * 1.2);
   margin-bottom: var(--mantine-spacing-md);
   overflow-wrap: break-word;
@@ -38,14 +39,7 @@
   color: inherit;
 }
 
-.titleOffset {
-  position: relative;
-  top: -62px;
-}
-
 .code {
-  border: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
-  border-radius: var(--mantine-radius-md);
   margin-top: var(--mantine-spacing-md);
   margin-bottom: var(--mantine-spacing-md);
 }

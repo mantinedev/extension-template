@@ -1,5 +1,5 @@
 .header {
-  background-color: alpha(var(--mantine-color-body), 0.85);
+  background-color: alpha(var(--mantine-color-surface-page), 0.85);
   backdrop-filter: blur(5px);
 }
 

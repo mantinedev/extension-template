@@ -1,16 +1,18 @@
 # Mantine Extension Template
 
-This is a template repository for creating Mantine extensions. It includes all necessary configuration files and scripts to get you started.
+This template targets Mantine `10.0.0-alpha.1` and React `^19.2.0`. The extension, documentation website and Storybook share the same Mantine version.
+
+When upgrading Mantine, keep all `@mantine/*` versions in `package.json` and `docs/package.json` identical. Check the peer ranges in `package/package.json` against the minimum versions you support. See the [Mantine 10 migration guide](https://alpha.mantine.dev/guides/9x-to-10x/).
 
 ## Get started
 
 1. Click "Use this template" button at the top of the page to create a new repository based on this template.
-2. Clone the repository to your local machine and install dependencies (`yarn`)
-3. Run `nvm use` to switch to the correct node version
+2. Clone the repository and run `nvm use` to switch to the Node.js version in `.nvmrc`
+3. Install dependencies with `corepack yarn`
 4. Come up with a name for your extension and replace all occurrences of `mantine-extension-template` with your extension name
-5. Change `repository` field in [package/package.json](https://github.com/mantinedev/extension-template/blob/master/package/package.json) to point to your repository
-6. Run `npm run docgen` to generate files required for documentation
-7. To verify that everything works correctly, run `npm run build` and `npm test` to build and test your initial setup
+5. Update repository links in `package/package.json` and the package details in `docs/data.ts`, then run `yarn` to refresh the workspace links
+6. Run `npm run build` to build the extension, then `npm run docs:build` to generate the props data and export the documentation website
+7. Run `npm test` to verify the setup
 8. All good! Start developing your extension.
 
 ## Local development
@@ -20,6 +22,8 @@ To develop your extension locally, run the following commands:
 - Run `npm run storybook` to start the storybook
 - Run `npm run dev` to start the documentation
 - To regenerate props documentation, run `npm run docgen`
+
+The documentation imports the built package. After changing the extension, run `npm run build` again. Edit `docs/docs.mdx` for page content, `docs/demos` for live examples and `docs/styles-api` for selectors, CSS variables and modifiers.
 
 ## Publishing package
 
@@ -36,4 +40,4 @@ To publish documentation manually, run `npm run docs:deploy`.
 
 ## README file of your extension
 
-`README.md` file at the root repository directory (file that you are currently reading) is copied to to `package/README.md` during the build process to avoid duplication. To add content to the README file of your extension, remove extension template documentation from this file and add your own content.
+The release script copies this file to `package/README.md` before publishing. Replace the template instructions with your extension documentation here.

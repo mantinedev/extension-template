@@ -1,4 +1,11 @@
-import { AppShell, Container, Group, RemoveScroll, useMantineColorScheme } from '@mantine/core';
+import {
+  AppShell,
+  Container,
+  FOCUS_CLASS_NAMES,
+  Group,
+  RemoveScroll,
+  useMantineColorScheme,
+} from '@mantine/core';
 import { useHotkeys } from '@mantine/hooks';
 import { ColorSchemeControl, HeaderControls } from '@mantinex/mantine-header';
 import { MantineLogo } from '@mantinex/mantine-logo';
@@ -23,7 +30,8 @@ export function Shell({ children }: ShellProps) {
           <a
             href="https://mantine.dev/"
             target="_blank"
-            className={cx('mantine-focus-auto', classes.logo)}
+            className={cx(FOCUS_CLASS_NAMES.auto, classes.logo)}
+            aria-label="Mantine"
             rel="noreferrer"
           >
             <MantineLogo size={30} />

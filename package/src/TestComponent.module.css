@@ -1,7 +1,11 @@
 .root {
   background-color: var(--test-component-color);
-  color: var(--mantine-color-white);
+  color: var(--test-component-text-color);
   padding: var(--mantine-spacing-md);
   border-radius: var(--mantine-radius-md);
   font-weight: 500;
+
+  &[data-centered] {
+    text-align: center;
+  }
 }

@@ -1,6 +1,10 @@
 .root {
   margin-top: calc(var(--mantine-spacing-xl) * 1.5);
   margin-bottom: var(--mantine-spacing-lg);
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-xl);
+  border-start-end-radius: var(--mantine-radius-md);
+  border-end-end-radius: var(--mantine-radius-md);
+  background-color: light-dark(alpha(var(--bq-bd), 0.07), alpha(var(--bq-bd), 0.06));
 
   & > p {
     line-height: 1.65;
@@ -9,16 +13,9 @@
 
   /* Considered to be a heading of the info */
   & > p > strong:only-child {
-    font-family: var(--docs-font-primary);
+    font-family: var(--mantine-font-family-headings);
     font-size: var(--mantine-font-size-lg);
-
-    @mixin light {
-      color: var(--mantine-color-black);
-    }
-
-    @mixin dark {
-      color: var(--mantine-color-white);
-    }
+    color: var(--mantine-color-bright);
 
     & > code {
       font-size: 80%;
@@ -34,29 +31,12 @@
   }
 
   & :global(.mantine-Code-root) {
-    @mixin light {
-      background-color: var(--docs-bq-code-bg-light);
-    }
-
-    @mixin dark {
-      background-color: var(--docs-bq-code-bg-dark);
-    }
+    background-color: alpha(var(--bq-bd), 0.15);
   }
 
   & :global(.mantine-CodeHighlight-root) {
     margin-top: var(--mantine-spacing-md);
 
-    @mixin light {
-      background-color: var(--mantine-color-white);
-    }
-
-    @mixin dark {
-      background-color: var(--mantine-color-dark-7);
-    }
+    --ch-background: var(--mantine-color-surface-page);
   }
-}
-
-.icon {
-  width: rem(28px);
-  height: rem(28px);
 }

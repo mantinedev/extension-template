@@ -8,9 +8,13 @@ export const TestComponentStylesApi: StylesApiData<TestComponentFactory> = {
 
   vars: {
     root: {
-      '--test-component-color': 'Controls root element `background-color`',
+      '--test-component-color': 'Background color',
+      '--test-component-text-color':
+        'Label color resolved from the background and theme.autoContrast',
     },
   },
 
-  modifiers: [{ modifier: 'data-centered', selector: 'root', condition: '`centered` prop is set' }],
+  modifiers: [
+    { modifier: 'data-centered', selector: 'root', condition: 'The centered prop is set' },
+  ],
 };
